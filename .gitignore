@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+out/
+.claims/
+.tmp/
+*.pem
+*.key
+*.pfx
+.DS_Store
