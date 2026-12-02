@@ -9,12 +9,20 @@
 退出码：0 成功 / 2 目录已有文件需确认 / 3 已有锁 SKIP。
 """
 import json
+import os
 import re
 import sys
 import time
 from pathlib import Path
 
-DATA = Path.home() / "vulbox-src-2026"
+
+def data_dir():
+    """数据目录：默认 ~/vulbox-src-2026，可用 VULBOX_DATA_DIR 覆盖（便于测试/多机同步）。"""
+    override = os.environ.get("VULBOX_DATA_DIR")
+    return Path(override).expanduser() if override else Path.home() / "vulbox-src-2026"
+
+
+DATA = data_dir()
 CLAIMS = DATA / ".claims"
 EXPIRY = 4 * 3600
 

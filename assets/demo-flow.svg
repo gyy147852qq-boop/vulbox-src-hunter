@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="vulbox-src-hunter 工作流示意图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="920" height="330" rx="16" fill="#f8fafc"/>
+  <text x="460" y="38" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0f172a">vulbox-src-hunter 工作流</text>
+
+  <g font-family="system-ui, sans-serif" font-size="14" fill="#0f172a">
+    <rect x="36" y="86" width="150" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="111" y="112" text-anchor="middle" font-weight="600">-1 查重占坑</text>
+    <text x="111" y="134" text-anchor="middle" font-size="12" fill="#475569">ledger / vb.py</text>
+
+    <rect x="222" y="86" width="150" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="297" y="112" text-anchor="middle" font-weight="600">0 授权范围</text>
+    <text x="297" y="134" text-anchor="middle" font-size="12" fill="#475569">项目页 scope</text>
+
+    <rect x="408" y="86" width="150" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="483" y="112" text-anchor="middle" font-weight="600">1-2 侦察发现</text>
+    <text x="483" y="134" text-anchor="middle" font-size="12" fill="#475569">被动优先</text>
+
+    <rect x="594" y="86" width="150" height="62" rx="10" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <text x="669" y="112" text-anchor="middle" font-weight="600">3 人在环验证</text>
+    <text x="669" y="134" text-anchor="middle" font-size="12" fill="#9a3412">用户本人发包</text>
+
+    <rect x="780" y="86" width="104" height="62" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="832" y="112" text-anchor="middle" font-weight="600">4-5 报告</text>
+    <text x="832" y="134" text-anchor="middle" font-size="12" fill="#475569">填表模板</text>
+
+    <path d="M186 117 H214" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M372 117 H400" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M558 117 H586" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M744 117 H772" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="222" y="206" width="300" height="62" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+    <text x="372" y="232" text-anchor="middle" font-weight="600" fill="#991b1b">关卡：未验证 = 不存在 = 禁止进报告</text>
+    <text x="372" y="254" text-anchor="middle" font-size="12" fill="#991b1b">独立会话 ≥2 次 + 危害闭环 + 原始报文</text>
+
+    <rect x="594" y="206" width="290" height="62" rx="10" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+    <text x="739" y="232" text-anchor="middle" font-weight="600" fill="#166534">6-7 核验与入库</text>
+    <text x="739" y="254" text-anchor="middle" font-size="12" fill="#166534">人工清单 + ledger + 释放锁</text>
+
+    <path d="M669 148 V172 H372 V198" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <path d="M832 148 V172 H739 V198" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+    <text x="460" y="302" text-anchor="middle" font-size="12" fill="#64748b">AI 做情报与文档；任何打到目标的请求由用户本人发出并回贴原始响应</text>
+  </g>
+</svg>

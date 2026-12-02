@@ -14,12 +14,19 @@ LEDGER.md / AGENT-PRELUDE.md 是自动生成的视图，禁止手改。
 """
 import argparse
 import json
+import os
 import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-DATA = Path.home() / "vulbox-src-2026"
+def data_dir():
+    """数据目录：默认 ~/vulbox-src-2026，可用 VULBOX_DATA_DIR 覆盖（便于测试/多机同步）。"""
+    override = os.environ.get("VULBOX_DATA_DIR")
+    return Path(override).expanduser() if override else Path.home() / "vulbox-src-2026"
+
+
+DATA = data_dir()
 LEDGER = DATA / "ledger.jsonl"
 VIEW = DATA / "LEDGER.md"
 PRELUDE = DATA / "AGENT-PRELUDE.md"

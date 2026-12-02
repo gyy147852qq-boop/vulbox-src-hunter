@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vulbox-ledger": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["scripts/mcp_server.py"]
+    }
+  }
+}

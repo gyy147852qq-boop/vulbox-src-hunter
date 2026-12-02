@@ -1,7 +1,7 @@
 ---
 name: vulbox-src-hunter
-description: 漏洞盒子（VulBox）SRC 漏洞挖掘全流程 + 开工查重/人在环验证/同源合并：选项目前先跑 vb-check.cmd 查全平台已挖过的厂商，按平台项目页 scope 确认授权；被动情报由 AI 做，任何打到目标的请求由用户本人发出并回贴原始响应；未验证不得进报告；按漏洞盒子「优秀的报告标准」写报告与填表，收工把结论写回台账。用户提到漏洞盒子/VulBox/挖洞/SRC/漏洞挖掘/漏洞报告/厂商名/UID 时使用。
-agent_created: true
+description: 漏洞盒子（VulBox）SRC 漏洞挖掘全流程技能：开工查重与占坑、授权范围确认、被动侦察、人在环验证、同源合并、CVSS 定级、报告与填表、台账入库。AI 做情报与文档，任何打到目标的请求由用户本人发出并回贴原始响应。用户提到漏洞盒子/VulBox/挖洞/SRC/漏洞挖掘/漏洞报告/厂商名/UID 时使用。
+version: 1.1.0
 ---
 
 # 漏洞盒子 SRC 漏洞挖掘技能（AI + VulBox）
@@ -9,6 +9,14 @@ agent_created: true
 按阶段 **-1 ~ 7** 执行：开工查重与占坑 → 授权与范围确认 → 被动侦察 → 漏洞发现 → **人在环真实性验证** → 报告生成 → 提交信息表 → 成果入库。每个阶段有明确产出与放行条件；未通过验证关卡的漏洞**不得**进入报告。
 
 **核心分工（与补天技能的最大区别）**：授权凭证在平台侧、不在对话里，所以线上第三方资产不做无人监督的主动利用循环。**AI 做脑力活**（被动情报、资产梳理、scope 比对、路线设计、请求构造、响应判定、报告撰写）；**用户本人发出请求并回贴原始响应**。AI 不替用户发第一个包；只有用户对某条命令明确说"你来发"时，才可代跑那一条。
+
+## 安装与兼容
+
+- **WorkBuddy**：把本目录复制到 `~/.workbuddy/skills/vulbox-src-hunter/`。
+- **Qoder CLI / IDE（国际版）**：复制到 `~/.qoder/skills/vulbox-src-hunter/`（用户级）或 `.qoder/skills/vulbox-src-hunter/`（项目级）；新会话自动发现，运行中的会话用 `/skills reload` 刷新。
+- **Qoder CN CLI**：复制到 `~/.qoder-cn/skills/vulbox-src-hunter/`。
+- 验证：输入 `/skills` 或问 "What Skills are available?"，应看到本技能名称与描述。
+- 下文所有 `<技能目录>` 均指上述安装目录；脚本可跨路径运行，不依赖硬编码用户目录。
 
 ## 铁律（先读，全程有效）
 
@@ -27,7 +35,7 @@ agent_created: true
 
 0. **没指定目标就自己挑，别反问**。从漏洞盒子项目大厅/公益 SRC 列表选一家活跃项目（看赏金范围、活动时间、scope 完整度），记录厂商名、UID、项目页 URL。候选为空或用户不满意时才回问。
 1. **查跨平台台账（只读，第一件事）**：
-   `C:\Users\Administrator\.workbuddy\skills\vulbox-src-hunter\scripts\vb-check.cmd "<厂商名|域名|UID>"`
+   `scripts/vb-check.cmd "<厂商名|域名|UID>"`（从技能目录运行）
    等价底层调用：`python <技能目录>/scripts/ledger.py check "<厂商名|域名|UID>"`。
    退出码 `0` = 可开工；`3` = 台账里已有结论（换一家，用户明确要求复测时只做增量）；`4` = 疑似（本机工作目录/过程文件里出现过该名字）→ 先翻列出的目录再定，挖过就补台账。
    台账位置 `~/vulbox-src-2026/ledger.jsonl`（**唯一真相**，追加式 JSONL，多平台并发写不冲突）；`LEDGER.md` / `AGENT-PRELUDE.md` 是自动生成的视图，**不要手改**。
@@ -161,4 +169,11 @@ c.x.com         Tomcat 7        疑命中 #7     未授权可读
 - 各漏洞类型验证手法、误报特征、最小影响红线 → `references/vuln-playbook.md`。
 - 报告/填表模板 → `assets/`；被动侦察脚本 → `scripts/recon.py`；离线演练靶场 → `assets/lab/app.py`。
 - 台账/开工锁脚本用法与跨平台契约 → `references/cross-platform.md`。
+- 完整使用示例与可复制 Prompt → `EXAMPLES.md`；流程示意 → `assets/demo-flow.svg`。
+- **MCP 可选适配**：`scripts/mcp_server.py` 提供 stdio MCP Server，暴露 `ledger_check`、`ledger_stats`、`claim_status`、`claim_vendor`、`release_vendor` 五个工具；Qoder Plugin 可用 `mcp-config.example.json` 声明。MCP 只操作本地台账/锁，不发出任何打到目标的请求。
 - 用户要求"只侦察不出报告""验证某个已知漏洞""优化已有报告"时按阶段裁剪执行，但铁律与验证关卡不可跳过。
+
+## 版本历史
+
+- v1.1.0（2026-12-02）：补充 Qoder Skill/MCP 适配说明、可移植路径、演练示例与自动化测试。
+- v1.0.0（2026-11-19）：首次发布，阶段 -1~7 + 人在环验证 + 报告/填表模板。
